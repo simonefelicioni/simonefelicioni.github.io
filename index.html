@@ -326,6 +326,20 @@ body{transition:background-color .3s ease,color .3s ease}
 /* ---------- Neve stagionale (hover sul box) ---------- */
 .sidebar > .snow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .6s ease}
 .sidebar.snowing > .snow{opacity:1}
+
+/* ---------- Reviewing ---------- */
+#reviewing{padding-top:44px}
+.pub-acc.fits .pub-body::after{display:none}
+.pub-acc.fits .pub-body{cursor:default}
+
+/* ---------- Timeline verticale fissa (solo schermo intero) ---------- */
+@media (min-width:1181px) and (min-height:700px){
+  .experience{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);align-self:start;
+    height:calc(100vh - 14px - env(safe-area-inset-top,0px));height:calc(100dvh - 14px - env(safe-area-inset-top,0px))}
+  .experience::before{bottom:0}
+  .layout{padding-bottom:0}
+  main{padding-bottom:80px}
+}
 </style>
 <script>
 (function(){try{var t=localStorage.getItem('theme');}catch(e){}
@@ -381,6 +395,7 @@ body{transition:background-color .3s ease,color .3s ease}
         <li><span class="news-year">2026</span><span class="news-text">Started a new position as a Postdoc Researcher at the University of Trento!</span></li>
         <li><span class="news-year">2025</span><span class="news-text">Local Organizing Committee Member of <b>Automatica.it 2025</b>.</span></li>
         <li><span class="news-year">2024</span><span class="news-text">Two RA-L papers have been accepted for presentation at <b>IROS 2024</b>. Check this out on <a href="https://www.linkedin.com/posts/isarlab_iros2024-research-iros-activity-7254425268927221761-9y4H?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAACKlOrQBPjKazY9stvxeujrdliMcqvcZCN0">LinkedIn</a>!</span></li>
+        <li><span class="news-year">2020</span><span class="news-text">First place at the “Pegaso 2000” award for the best M.Sc. thesis in Computer Engineering.</span></li>
       </ul>
     </section>
 
@@ -415,6 +430,35 @@ body{transition:background-color .3s ease,color .3s ease}
         <div class="pub-body" id="pg-theses"><div class="pub-inner">
             <p class="pub-item"><u>Felicioni S.</u>, <a href="https://simonefelicioni.github.io/PhD_Thesis___Simone_Felicioni.pdf">“Vision-based Robot Localization: from model-based and data-driven strategies to topological approaches”</a>. Ph.D. Dissertation, University of Perugia, 2023.</p>
             <p class="pub-item"><u>Felicioni S.</u>, <a href="https://simonefelicioni.github.io/Master_Thesis__Simone_Felicioni.pdf">“Analysing social interactions through a wearable camera: a first-person point of view”</a>. M.Sc. Thesis, University of Perugia, 2020.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="reviewing">
+      <h2>Reviewing Activities</h2>
+      <div class="pub-acc">
+        <button class="pub-group" type="button" aria-expanded="false" aria-controls="rv-journals"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Journals</button>
+        <div class="pub-body" id="rv-journals"><div class="pub-inner">
+            <p class="pub-item">IEEE Robotics and Automation Letters (RA-L)</p>
+            <p class="pub-item">IEEE Transactions on Automation Science and Engineering (T-ASE)</p>
+            <p class="pub-item">Engineering Applications of Artificial Intelligence (EAAI)</p>
+            <p class="pub-item">IEEE Access</p>
+        </div></div>
+      </div>
+      <div class="pub-acc">
+        <button class="pub-group" type="button" aria-expanded="false" aria-controls="rv-conferences"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Conferences</button>
+        <div class="pub-body" id="rv-conferences"><div class="pub-inner">
+            <p class="pub-item">IEEE International Conference on Robotics and Automation (ICRA)</p>
+            <p class="pub-item">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</p>
+            <p class="pub-item">International Conference on Computer Vision Theory and Applications (VISAPP)</p>
+            <p class="pub-item">ACM International Conference on Multimedia (ACM MM)</p>
+            <p class="pub-item">IEEE International Conference on Automation Science and Engineering (CASE)</p>
+        </div></div>
+      </div>
+      <div class="pub-acc">
+        <button class="pub-group" type="button" aria-expanded="false" aria-controls="rv-workshops"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Workshops</button>
+        <div class="pub-body" id="rv-workshops"><div class="pub-inner">
+            <p class="pub-item">IEEE International Workshop on Metrology for Agriculture and Forestry (MetroAgriFor)</p>
         </div></div>
       </div>
     </section>
@@ -456,6 +500,7 @@ body{transition:background-color .3s ease,color .3s ease}
 
 <script>
 (function(){
+  document.querySelectorAll('.pub-acc').forEach(function(acc){var b=acc.querySelector('.pub-body');if(b.scrollHeight<=b.clientHeight+2)acc.classList.add('fits')});
   document.querySelectorAll('.pub-acc').forEach(function(acc){
     var btn=acc.querySelector('.pub-group'),body=acc.querySelector('.pub-body');
     function set(open){
