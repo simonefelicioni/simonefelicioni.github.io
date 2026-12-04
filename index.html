@@ -56,7 +56,7 @@ a{color:var(--link);text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--pin);outline-offset:2px;border-radius:6px}
 
 /* ---------- Layout ---------- */
-.layout{display:grid;grid-template-columns:224px minmax(0,736px) 252px;gap:32px;justify-content:center;max-width:1324px;margin:0 auto;padding:14px 20px 80px;min-height:100vh;min-height:100dvh}
+.layout{display:grid;grid-template-columns:224px minmax(0,736px) 266px;gap:32px;justify-content:center;max-width:1338px;margin:0 auto;padding:14px 20px 80px;min-height:100vh;min-height:100dvh}
 
 /* ---------- Sidebar ---------- */
 .sidebar{position:relative;
@@ -333,13 +333,19 @@ body{transition:background-color .3s ease,color .3s ease}
 .pub-acc.fits .pub-body{cursor:default}
 
 /* ---------- Timeline verticale fissa (solo schermo intero) ---------- */
-@media (min-width:1181px) and (min-height:700px){
+@media (min-width:1181px){
+  .resume-list{height:100%;overflow-y:auto;overscroll-behavior:contain;margin-left:-28px;padding:0 4px 24px 28px;scrollbar-width:none}
+  .resume-list::-webkit-scrollbar{display:none}
   .experience{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);align-self:start;
     height:calc(100vh - 14px - env(safe-area-inset-top,0px));height:calc(100dvh - 14px - env(safe-area-inset-top,0px))}
   .experience::before{bottom:0}
   .layout{padding-bottom:0}
   main{padding-bottom:80px}
 }
+
+/* ---------- Sottosezioni vuote nascoste in automatico ---------- */
+.pub-acc:not(:has(.pub-item)){display:none}
+.pub-acc.is-empty{display:none}
 </style>
 <script>
 (function(){try{var t=localStorage.getItem('theme');}catch(e){}
@@ -426,6 +432,12 @@ body{transition:background-color .3s ease,color .3s ease}
         </div></div>
       </div>
       <div class="pub-acc">
+        <button class="pub-group" type="button" aria-expanded="false" aria-controls="pg-preprints"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Preprints</button>
+        <div class="pub-body" id="pg-preprints"><div class="pub-inner">
+            <p class="pub-item">Yang W., Mazzucchelli A., Ricci E., Costante G., Wang Y., <u>Felicioni S.</u>, <a href="https://arxiv.org/abs/2612.05821">“KeyLoc: Keypoints, Not Gaussians, as Landmarks for Visual Relocalization”</a>, <em>arXiv preprint</em>, 2026</p>
+        </div></div>
+      </div>
+      <div class="pub-acc">
         <button class="pub-group" type="button" aria-expanded="false" aria-controls="pg-theses"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Theses</button>
         <div class="pub-body" id="pg-theses"><div class="pub-inner">
             <p class="pub-item"><u>Felicioni S.</u>, <a href="https://simonefelicioni.github.io/PhD_Thesis___Simone_Felicioni.pdf">“Vision-based Robot Localization: from model-based and data-driven strategies to topological approaches”</a>. Ph.D. Dissertation, University of Perugia, 2023.</p>
@@ -493,6 +505,11 @@ body{transition:background-color .3s ease,color .3s ease}
         <div class="resume-title">Research Intern</div>
         <div class="resume-institution">Institut de Robòtica i Informàtica Industrial (IRI), Barcelona, Spain</div>
       </div></li>
+      <li><div class="resume-card">
+        <div class="resume-date">2020</div>
+        <div class="resume-title">M.Sc. in Robotics Engineering</div>
+        <div class="resume-institution">University of Perugia (UNIPG), Perugia, Italy</div>
+      </div></li>
     </ul>
   </aside>
 </div>
@@ -500,6 +517,7 @@ body{transition:background-color .3s ease,color .3s ease}
 
 <script>
 (function(){
+  document.querySelectorAll('.pub-acc').forEach(function(acc){if(!acc.querySelector('.pub-item'))acc.classList.add('is-empty')});
   document.querySelectorAll('.pub-acc').forEach(function(acc){var b=acc.querySelector('.pub-body');if(b.scrollHeight<=b.clientHeight+2)acc.classList.add('fits')});
   document.querySelectorAll('.pub-acc').forEach(function(acc){
     var btn=acc.querySelector('.pub-group'),body=acc.querySelector('.pub-body');
